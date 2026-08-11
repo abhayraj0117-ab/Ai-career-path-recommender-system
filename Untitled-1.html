@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>AI Career Path Recommender</title>
+
+<link rel="stylesheet" href="style.css">
+```
+
+</head>
+
+<body>
+
+```
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="logo">Career<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#recommender">Recommender</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            🤖 AI Powered Career Guidance
+        </div>
+
+        <h1>
+            Find Your
+            <span>Perfect Career Path</span>
+        </h1>
+
+        <p>
+            Discover the best career options based on your interests,
+            skills and educational background.
+        </p>
+
+        <a href="#recommender" class="hero-btn">
+            Start Career Assessment →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Recommender Section -->
+<section class="recommender" id="recommender">
+
+    <div class="section-title">
+        <h2>AI Career Recommender</h2>
+        <p>Tell us about yourself and discover suitable career paths.</p>
+    </div>
+
+
+    <div class="form-container">
+
+        <!-- Education -->
+        <label for="education">Educational Background</label>
+
+        <select id="education">
+
+            <option value="">
+                Select Education
+            </option>
+
+            <option value="school">
+                12th / Higher Secondary
+            </option>
+
+            <option value="btech">
+                B.Tech / B.E.
+            </option>
+
+            <option value="bca">
+                BCA / MCA
+            </option>
+
+            <option value="bba">
+                BBA / MBA
+            </option>
+
+            <option value="other">
+                Other Degree
+            </option>
+
+        </select>
+
+
+        <!-- Interest -->
+        <label for="interest">Your Main Interest</label>
+
+        <select id="interest">
+
+            <option value="">
+                Select Interest
+            </option>
+
+            <option value="programming">
+                Programming & Software
+            </option>
+
+            <option value="data">
+                Data & Analytics
+            </option>
+
+            <option value="ai">
+                Artificial Intelligence
+            </option>
+
+            <option value="cyber">
+                Cyber Security
+            </option>
+
+            <option value="design">
+                Design & Creativity
+            </option>
+
+            <option value="business">
+                Business & Management
+            </option>
+
+            <option value="communication">
+                Communication & People
+            </option>
+
+        </select>
+
+
+        <!-- Skill -->
+        <label for="skill">Your Strongest Skill</label>
+
+        <select id="skill">
+
+            <option value="">
+                Select Skill
+            </option>
+
+            <option value="coding">
+                Coding
+            </option>
+
+            <option value="analysis">
+                Analytical Thinking
+            </option>
+
+            <option value="problem">
+                Problem Solving
+            </option>
+
+            <option value="security">
+                Security / Networking
+            </option>
+
+            <option value="creative">
+                Creativity
+            </option>
+
+            <option value="leadership">
+                Leadership
+            </option>
+
+            <option value="communication">
+                Communication
+            </option>
+
+        </select>
+
+
+        <!-- Experience -->
+        <label for="experience">
+            Experience Level
+        </label>
+
+        <select id="experience">
+
+            <option value="">
+                Select Experience
+            </option>
+
+            <option value="beginner">
+                Beginner
+            </option>
+
+            <option value="intermediate">
+                Intermediate
+            </option>
+
+            <option value="advanced">
+                Advanced
+            </option>
+
+        </select>
+
+
+        <button onclick="recommendCareer()">
+            🤖 Get AI Career Recommendation
+        </button>
+
+    </div>
+
+
+    <!-- Result -->
+    <div id="result" class="result hidden">
+
+        <div class="result-icon">
+            🎯
+        </div>
+
+        <h2 id="careerName">
+            Career
+        </h2>
+
+        <p id="careerDescription">
+            Description
+        </p>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <h3>💡 Required Skills</h3>
+                <p id="careerSkills"></p>
+            </div>
+
+            <div class="result-card">
+                <h3>🛣️ Career Roadmap</h3>
+                <p id="careerRoadmap"></p>
+            </div>
+
+            <div class="result-card">
+                <h3>📈 Career Scope</h3>
+                <p id="careerScope"></p>
+            </div>
+
+        </div>
+
+        <button class="reset-btn" onclick="resetForm()">
+            Try Another Assessment
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Features -->
+<section class="features">
+
+    <div class="section-title">
+
+        <h2>Why CareerAI?</h2>
+
+        <p>
+            Make better career decisions with personalized recommendations.
+        </p>
+
+    </div>
+
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div>🤖</div>
+            <h3>AI Based Recommendation</h3>
+            <p>
+                Get career suggestions based on your profile.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div>🎯</div>
+            <h3>Personalized Results</h3>
+            <p>
+                Recommendations are generated according to your interests and skills.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div>🛣️</div>
+            <h3>Career Roadmap</h3>
+            <p>
+                Understand which skills you need to develop next.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About -->
+<section class="about" id="about">
+
+    <h2>About the Project</h2>
+
+    <p>
+        AI Career Path Recommender System is a smart career guidance
+        platform designed to help students identify suitable career
+        opportunities based on their educational background, interests,
+        skills and experience.
+    </p>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+    <p>
+        © 2026 CareerAI | AI Career Path Recommender System
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+```
+
+</body>
+</html>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  }
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background: #f5f7ff;
+color: #1f2937;
+}
+
+/* Navbar */
+
+.navbar {
+width: 100%;
+height: 70px;
+
+```
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+padding: 0 8%;
+
+background: white;
+
+box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+
+position: sticky;
+top: 0;
+
+z-index: 1000;
+```
+
+}
+
+.logo {
+font-size: 28px;
+font-weight: bold;
+color: #4f46e5;
+}
+
+.logo span {
+color: #ec4899;
+}
+
+.nav-links {
+display: flex;
+gap: 30px;
+}
+
+.nav-links a {
+text-decoration: none;
+color: #374151;
+font-weight: 600;
+}
+
+.nav-links a:hover {
+color: #4f46e5;
+}
+
+/* Hero */
+
+.hero {
+min-height: 600px;
+
+```
+display: flex;
+justify-content: center;
+align-items: center;
+
+text-align: center;
+
+padding: 80px 20px;
+
+background:
+    linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed,
+        #ec4899
+    );
+```
+
+}
+
+.hero-content {
+max-width: 800px;
+color: white;
+}
+
+.badge {
+display: inline-block;
+
+```
+background: rgba(255,255,255,0.2);
+
+padding: 10px 20px;
+
+border-radius: 30px;
+
+margin-bottom: 25px;
+
+font-weight: bold;
+```
+
+}
+
+.hero h1 {
+font-size: 60px;
+line-height: 1.1;
+
+```
+margin-bottom: 25px;
+```
+
+}
+
+.hero h1 span {
+display: block;
+color: #fef08a;
+}
+
+.hero p {
+font-size: 20px;
+line-height: 1.7;
+
+```
+margin-bottom: 35px;
+```
+
+}
+
+.hero-btn {
+display: inline-block;
+
+```
+padding: 16px 30px;
+
+background: white;
+
+color: #4f46e5;
+
+text-decoration: none;
+
+border-radius: 10px;
+
+font-weight: bold;
+
+transition: 0.3s;
+```
+
+}
+
+.hero-btn:hover {
+transform: translateY(-3px);
+
+```
+box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+```
+
+}
+
+/* Recommender */
+
+.recommender {
+padding: 80px 20px;
+}
+
+.section-title {
+text-align: center;
+
+```
+margin-bottom: 45px;
+```
+
+}
+
+.section-title h2 {
+font-size: 38px;
+
+```
+color: #312e81;
+
+margin-bottom: 10px;
+```
+
+}
+
+.section-title p {
+color: #6b7280;
+
+```
+font-size: 17px;
+```
+
+}
+
+/* Form */
+
+.form-container {
+max-width: 700px;
+
+```
+margin: auto;
+
+padding: 40px;
+
+background: white;
+
+border-radius: 20px;
+
+box-shadow:
+    0 15px 40px rgba(0,0,0,0.08);
+```
+
+}
+
+.form-container label {
+display: block;
+
+```
+margin-top: 20px;
+margin-bottom: 8px;
+
+font-weight: bold;
+
+color: #374151;
+```
+
+}
+
+.form-container select {
+width: 100%;
+
+```
+padding: 14px;
+
+border: 1px solid #d1d5db;
+
+border-radius: 8px;
+
+font-size: 16px;
+
+outline: none;
+```
+
+}
+
+.form-container select:focus {
+border-color: #6366f1;
+}
+
+.form-container button {
+width: 100%;
+
+```
+margin-top: 30px;
+
+padding: 16px;
+
+border: none;
+
+border-radius: 10px;
+
+background:
+    linear-gradient(
+        90deg,
+        #4f46e5,
+        #ec4899
+    );
+
+color: white;
+
+font-size: 17px;
+
+font-weight: bold;
+
+cursor: pointer;
+
+transition: 0.3s;
+```
+
+}
+
+.form-container button:hover {
+transform: translateY(-2px);
+
+```
+box-shadow:
+    0 10px 20px rgba(79,70,229,0.3);
+```
+
+}
+
+/* Result */
+
+.result {
+max-width: 1000px;
+
+```
+margin: 50px auto 0;
+
+padding: 45px;
+
+background: white;
+
+border-radius: 20px;
+
+text-align: center;
+
+box-shadow:
+    0 15px 40px rgba(0,0,0,0.08);
+```
+
+}
+
+.hidden {
+display: none;
+}
+
+.result-icon {
+font-size: 55px;
+
+```
+margin-bottom: 10px;
+```
+
+}
+
+.result h2 {
+font-size: 34px;
+
+```
+color: #4f46e5;
+
+margin-bottom: 15px;
+```
+
+}
+
+.result > p {
+color: #6b7280;
+
+```
+line-height: 1.7;
+
+margin-bottom: 30px;
+```
+
+}
+
+.result-grid {
+display: grid;
+
+```
+grid-template-columns:
+    repeat(3, 1fr);
+
+gap: 20px;
+```
+
+}
+
+.result-card {
+padding: 25px;
+
+```
+background: #f5f3ff;
+
+border-radius: 15px;
+
+text-align: left;
+```
+
+}
+
+.result-card h3 {
+color: #4338ca;
+
+```
+margin-bottom: 12px;
+```
+
+}
+
+.result-card p {
+color: #4b5563;
+
+```
+line-height: 1.7;
+```
+
+}
+
+.reset-btn {
+margin-top: 30px;
+
+```
+padding: 12px 25px;
+
+border: none;
+
+border-radius: 8px;
+
+background: #111827;
+
+color: white;
+
+cursor: pointer;
+```
+
+}
+
+/* Features */
+
+.features {
+padding: 80px 20px;
+
+```
+background: white;
+```
+
+}
+
+.feature-container {
+max-width: 1100px;
+
+```
+margin: auto;
+
+display: grid;
+
+grid-template-columns:
+    repeat(3, 1fr);
+
+gap: 25px;
+```
+
+}
+
+.feature-card {
+text-align: center;
+
+```
+padding: 35px 25px;
+
+border-radius: 15px;
+
+background: #f8fafc;
+
+transition: 0.3s;
+```
+
+}
+
+.feature-card:hover {
+transform: translateY(-8px);
+
+```
+box-shadow:
+    0 15px 30px rgba(0,0,0,0.08);
+```
+
+}
+
+.feature-card div {
+font-size: 45px;
+
+```
+margin-bottom: 15px;
+```
+
+}
+
+.feature-card h3 {
+margin-bottom: 12px;
+
+```
+color: #312e81;
+```
+
+}
+
+.feature-card p {
+color: #6b7280;
+
+```
+line-height: 1.6;
+```
+
+}
+
+/* About */
+
+.about {
+padding: 80px 20px;
+
+```
+text-align: center;
+
+background: #eef2ff;
+```
+
+}
+
+.about h2 {
+font-size: 36px;
+
+```
+color: #312e81;
+
+margin-bottom: 20px;
+```
+
+}
+
+.about p {
+max-width: 800px;
+
+```
+margin: auto;
+
+line-height: 1.8;
+
+color: #4b5563;
+```
+
+}
+
+/* Footer */
+
+footer {
+padding: 25px;
+
+```
+text-align: center;
+
+background: #111827;
+
+color: white;
+```
+
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+```
+.nav-links {
+    gap: 12px;
+}
+
+.hero h1 {
+    font-size: 42px;
+}
+
+.hero p {
+    font-size: 17px;
+}
+
+.result-grid {
+    grid-template-columns: 1fr;
+}
+
+.feature-container {
+    grid-template-columns: 1fr;
+}
+
+.form-container {
+    padding: 25px;
+}
+```
+
+}
+function recommendCareer() {
+
+```
+const education =
+    document.getElementById("education").value;
+
+const interest =
+    document.getElementById("interest").value;
+
+const skill =
+    document.getElementById("skill").value;
+
+const experience =
+    document.getElementById("experience").value;
+
+
+// Validation
+
+if (
+    education === "" ||
+    interest === "" ||
+    skill === "" ||
+    experience === ""
+) {
+
+    alert(
+        "Please complete all fields before getting your recommendation."
+    );
+
+    return;
+}
+
+
+let career = "";
+let description = "";
+let skills = "";
+let roadmap = "";
+let scope = "";
+
+
+/*
+   AI Recommendation Logic
+*/
+
+if (
+    interest === "ai" ||
+    (interest === "programming" && skill === "coding")
+) {
+
+    career = "AI / Machine Learning Engineer";
+
+    description =
+        "You have a strong combination of technology interest and problem-solving skills. AI and Machine Learning can be a suitable career path for you.";
+
+    skills =
+        "Python, Machine Learning, Deep Learning, Mathematics, Statistics, SQL, TensorFlow and Data Structures.";
+
+    roadmap =
+        "Learn Python → Mathematics → Machine Learning → Deep Learning → Build AI Projects → Internship → AI/ML Job.";
+
+    scope =
+        "AI Engineers, Machine Learning Engineers, AI Developers, NLP Engineers and Computer Vision Engineers.";
+
+}
+
+
+else if (
+    interest === "data" ||
+    (interest === "business" && skill === "analysis")
+) {
+
+    career = "Data Analyst";
+
+    description =
+        "Your interest in data and analytical thinking makes Data Analytics a strong career option.";
+
+    skills =
+        "Excel, SQL, Python, Statistics, Power BI, Tableau and Data Visualization.";
+
+    roadmap =
+        "Learn Excel → SQL → Statistics → Python → Power BI → Build Dashboards → Data Analytics Projects.";
+
+    scope =
+        "Data Analyst, Business Analyst, BI Analyst and Reporting Analyst.";
+
+}
+
+
+else if (
+    interest === "cyber" ||
+    skill === "security"
+) {
+
+    career = "Cyber Security Analyst";
+
+    description =
+        "Your interest in security and networking indicates that Cyber Security may be a suitable career path.";
+
+    skills =
+        "Networking, Linux, Cyber Security Fundamentals, Ethical Hacking, Python, SIEM and Security Tools.";
+
+    roadmap =
+        "Networking → Linux → Security Fundamentals → Ethical Hacking → Security Labs → Certifications → Internship.";
+
+    scope =
+        "Cyber Security Analyst, SOC Analyst, Security Engineer and Penetration Tester.";
+
+}
+
+
+else if (
+    interest === "design" ||
+    skill === "creative"
+) {
+
+    career = "UI/UX Designer";
+
+    description =
+        "Your creativity and interest in design can make UI/UX Design an excellent career choice.";
+
+    skills =
+        "Figma, UI Design, UX Research, Wireframing, Prototyping, Typography and Design Principles.";
+
+    roadmap =
+        "Design Basics → Figma → Wireframes → Prototypes → UX Research → Portfolio → Internship.";
+
+    scope =
+        "UI Designer, UX Designer, Product Designer and Interaction Designer.";
+
+}
+
+
+else if (
+    interest === "business" ||
+    skill === "leadership"
+) {
+
+    career = "Business Analyst";
+
+    description =
+        "Your business interest and leadership ability can be valuable in Business Analysis.";
+
+    skills =
+        "Business Communication, Excel, SQL, Data Analysis, Problem Solving and Business Strategy.";
+
+    roadmap =
+        "Business Fundamentals → Excel → SQL → Data Analysis → Business Projects → Internship.";
+
+    scope =
+        "Business Analyst, Product Analyst, Management Consultant and Product Manager.";
+
+}
+
+
+else if (
+    interest === "communication" ||
+    skill === "communication"
+) {
+
+    career = "Digital Marketing Specialist";
+
+    description =
+        "Your communication skills and people-oriented interests are suitable for Digital Marketing.";
+
+    skills =
+        "SEO, Social Media Marketing, Content Marketing, Google Analytics, Communication and Branding.";
+
+    roadmap =
+        "Marketing Basics → SEO → Social Media → Content Creation → Analytics → Portfolio → Internship.";
+
+    scope =
+        "Digital Marketer, SEO Specialist, Social Media Manager and Content Strategist.";
+
+}
+
+
+else {
+
+    career = "Software Developer";
+
+    description =
+        "Software Development is a broad technology career that can match your current profile.";
+
+    skills =
+        "C/C++, Java, Python, Data Structures, Algorithms, Git, Databases and Web Development.";
+
+    roadmap =
+        "Programming → DSA → Git → Web Development → Projects → Coding Practice → Internship.";
+
+    scope =
+        "Software Developer, Web Developer, Backend Developer and Full Stack Developer.";
+
+}
+
+
+// Display result
+
+document.getElementById("careerName")
+    .innerText = career;
+
+document.getElementById("careerDescription")
+    .innerText = description;
+
+document.getElementById("careerSkills")
+    .innerText = skills;
+
+document.getElementById("careerRoadmap")
+    .innerText = roadmap;
+
+document.getElementById("careerScope")
+    .innerText = scope;
+
+
+document.getElementById("result")
+    .classList.remove("hidden");
+
+
+// Scroll to result
+
+document.getElementById("result")
+    .scrollIntoView({
+        behavior: "smooth"
+    });
+```
+
+}
+
+function resetForm() {
+
+```
+document.getElementById("education").value = "";
+
+document.getElementById("interest").value = "";
+
+document.getElementById("skill").value = "";
+
+document.getElementById("experience").value = "";
+
+document.getElementById("result")
+    .classList.add("hidden");
+
+window.scrollTo({
+    top: document.getElementById("recommender").offsetTop,
+    behavior: "smooth"
+});
+```
+
+}
